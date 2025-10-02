@@ -1,0 +1,33 @@
+# Nome do nosso workflow, que aparecerá no GitHub
+name: CI de Testes
+
+# Evento: Este workflow corre sempre que houver um 'push'
+# para os ramos 'main' ou 'develop', ou numa 'pull_request' para 'main'.
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+# Trabalhos (Jobs): Lista de trabalhos a executar.
+jobs:
+  # Nome do nosso trabalho (pode ser qualquer nome)
+  build-and-test:
+    # Máquina virtual onde o trabalho vai correr
+    runs-on: ubuntu-latest
+
+    # Passos (Steps): A sequência de tarefas a executar
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Setup do Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Correr os testes
+        run: npm test

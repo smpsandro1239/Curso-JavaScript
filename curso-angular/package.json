@@ -1,0 +1,13 @@
+{
+  "name": "my-festival-backend",
+  "version": "1.0.0",
+  "description": "Backend for the MyFestival App",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
